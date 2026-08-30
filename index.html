@@ -96,6 +96,8 @@ h1,h2,h3{font-family:var(--font-serif);font-weight:600;line-height:1.08;letter-s
 .btn-lg{font-size:1.1rem;padding:1.2rem 2.6rem}
 .btn-ghost{background:transparent;color:var(--espresso);border:1.5px solid var(--gold);box-shadow:none}
 .btn-ghost:hover{background:rgba(215,165,26,.1);border-color:var(--gold);color:var(--espresso)}
+.btn-secondary{background:transparent;color:var(--bordeaux);border:1.5px solid var(--bordeaux);box-shadow:none}
+.btn-secondary:hover{background:rgba(162,30,37,.08);border-color:var(--bordeaux);color:var(--bordeaux)}
 .btn-block{display:block;width:100%;text-align:center}
 
 /* hero */
@@ -354,6 +356,12 @@ html{-webkit-text-size-adjust:100%}
         <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg>
         <div><div class="lt">OnlyFans</div><div class="ls">Der direkte Weg · alles ohne Grenzen</div></div>
       </a>
+
+      <!-- ◆ BESTFANS (Direktweg) -->
+      <a href="#" class="link-item link-of" target="_blank">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2l2.9 6.3 6.8.6-5.1 4.5 1.5 6.7L12 17l-6 3.6 1.5-6.7L2.4 9.5l6.8-.6z"/></svg>
+        <div><div class="lt">BestFans</div><div class="ls">Noch ein Weg · exklusiv &amp; direkt</div></div>
+      </a>
     </div>
   </div>
 </section>
@@ -384,6 +392,7 @@ html{-webkit-text-size-adjust:100%}
     <p class="result-text" id="resultText">—</p>
     <div class="result-cta">
       <a href="#" class="btn btn-lg btn-block" id="resultBtn" target="_blank">—</a>
+      <a href="#" class="btn btn-lg btn-block btn-secondary hidden" id="resultBtn2" target="_blank">—</a>
       <button class="result-back" onclick="backToHub()">Zurück zur Übersicht</button>
     </div>
   </div>
@@ -422,6 +431,7 @@ const LINKS = {
   telegramAnfrage: "https://t.me/Bella_Barfuss", // persönliche Telegram-Anfrage
   onlyfans: "https://onlyfans.com/bellabarfuss7",        // OnlyFans
   barefootDiary: "https://t.me/+qKPi1aZbjw9mNWNi",   // Barefoot Diary
+  bestfans: "https://bestfans.com/Bellabarfuss",   // BestFans
 };
 
 /* ---------- AGE GATE ---------- */
@@ -482,7 +492,8 @@ const TYPES={
     cta:"Barefoot Diary entdecken",link:()=>LINKS.barefootDiary},
   ungeduld:{name:"Der Ungeduldige",
     text:"Du willst nicht warten. Verstehe ich. Für dich liegt alles bereit, dort, wo es keine Grenzen gibt.",
-    cta:"Direkt zu OnlyFans",link:()=>LINKS.onlyfans},
+    cta:"Direkt zu OnlyFans",link:()=>LINKS.onlyfans,
+    cta2:"Oder zu BestFans",link2:()=>LINKS.bestfans},
   entdecker:{name:"Der Entdecker",
     text:"Du bist neugierig und lässt dich treiben. Perfekt. Lern mich in Ruhe kennen, in meinem kostenlosen Kanal.",
     cta:"Zum Telegram-Kanal",link:()=>LINKS.telegramKanal},
@@ -530,6 +541,13 @@ function showResult(){
   document.getElementById('resultText').textContent=T.text;
   const b=document.getElementById('resultBtn');
   b.textContent=T.cta;b.href=T.link();
+  // Zweiter Button nur, wenn der Typ ein cta2 definiert (z.B. Ungeduldiger: BestFans)
+  const b2=document.getElementById('resultBtn2');
+  if(T.cta2){
+    b2.textContent=T.cta2;b2.href=T.link2();b2.classList.remove('hidden');
+  }else{
+    b2.classList.add('hidden');
+  }
   document.getElementById('quiz').classList.remove('show');
   const r=document.getElementById('result');r.classList.add('show');
   r.scrollIntoView({behavior:'smooth'});
@@ -546,6 +564,7 @@ window.addEventListener('DOMContentLoaded',()=>{
   if(items[0])items[0].href=LINKS.telegramKanal;
   if(items[1])items[1].href=LINKS.telegramAnfrage;
   if(items[2])items[2].href=LINKS.onlyfans;
+  if(items[3])items[3].href=LINKS.bestfans;
 });
 </script>
 </body>
