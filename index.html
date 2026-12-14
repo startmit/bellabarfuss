@@ -108,6 +108,10 @@ h1,h2,h3{font-family:var(--font-serif);font-weight:600;line-height:1.08;letter-s
   linear-gradient(180deg, rgba(102,69,26,.28) 0%, transparent 26%, transparent 46%, rgba(60,38,20,.62) 100%)}
 #hero .bg-media img,#hero .bg-media video{object-position:center 20%}
 .hero-cta .btn{white-space:nowrap}
+/* BestFans-Button im Marken-Look (pink→orange "heiß", Flammen-Icon) */
+.btn-bestfans{background:linear-gradient(135deg,#FF2E7E 0%,#FF5A3C 55%,#FF8A3C 100%);color:#fff;border:none;box-shadow:0 10px 30px rgba(255,46,126,.38),inset 0 1px 0 rgba(255,255,255,.25);font-weight:700;letter-spacing:.01em;display:inline-flex;align-items:center;justify-content:center;gap:.5rem}
+.btn-bestfans:hover{background:linear-gradient(135deg,#F01E6E 0%,#F0482C 55%,#F07A2C 100%);box-shadow:0 14px 38px rgba(255,46,126,.5),inset 0 1px 0 rgba(255,255,255,.3);transform:translateY(-2px)}
+.btn-bestfans .bf-flame{font-size:1.15em;line-height:1}
 .hero-logo{width:min(300px,74vw);height:auto;margin-bottom:1.5rem;filter:drop-shadow(0 2px 3px rgba(40,24,16,.5)) drop-shadow(0 0 18px rgba(255,249,245,.45))}
 .hero-tag{font-family:var(--font-serif);font-size:clamp(1.15rem,4vw,1.5rem);color:var(--cream);font-style:italic;margin-bottom:2.2rem;text-shadow:0 2px 14px rgba(40,24,16,.85),0 1px 3px rgba(40,24,16,.9)}
 .hero-cta{display:flex;flex-direction:column;gap:.9rem;align-items:center;width:100%;max-width:300px;margin:0 auto}
@@ -161,6 +165,10 @@ h1,h2,h3{font-family:var(--font-serif);font-weight:600;line-height:1.08;letter-s
 .link-item .ls{font-size:.78rem;color:var(--ink-soft)}
 .link-of{background:var(--espresso);color:var(--cream)}
 .link-of .lt{color:var(--cream)} .link-of .ls{color:var(--champagner)} .link-of .ic{color:var(--gold)}
+/* BestFans-Karte im Marken-Look (pink→orange "heiß") */
+.link-bestfans{background:linear-gradient(135deg,#FF2E7E 0%,#FF5A3C 55%,#FF8A3C 100%);color:#fff;box-shadow:0 8px 24px rgba(255,46,126,.34)}
+.link-bestfans .lt{color:#fff} .link-bestfans .ls{color:rgba(255,255,255,.88)} .link-bestfans .ic{color:#fff}
+.link-bestfans:hover{box-shadow:0 12px 30px rgba(255,46,126,.46)}
 
 /* ========== QUIZ ========== */
 #quiz{background:var(--sand-50);display:none}
@@ -266,6 +274,7 @@ html{-webkit-text-size-adjust:100%}
     <img class="hero-logo" src="logo.png" alt="Bella Barfuß">
     <p class="hero-tag">Zu frei für manche.</p>
     <div class="hero-cta">
+      <a href="https://bestfans.com/Bellabarfuss" class="btn btn-lg btn-bestfans" target="_blank" rel="noopener"><span class="bf-flame">🔥</span> BestFans</a>
       <button class="btn btn-lg" onclick="startQuizFromHero()">Die Reizreise starten</button>
       <a href="#trust" class="hero-hint">oder erst kennenlernen ↓</a>
     </div>
@@ -339,6 +348,12 @@ html{-webkit-text-size-adjust:100%}
 
     <!-- Telegram-Ebene -->
     <div class="hub-links">
+      <!-- ◆ BESTFANS (Direktweg) – ganz oben -->
+      <a href="#" class="link-item link-bestfans" target="_blank">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2l2.9 6.3 6.8.6-5.1 4.5 1.5 6.7L12 17l-6 3.6 1.5-6.7L2.4 9.5l6.8-.6z"/></svg>
+        <div><div class="lt">BestFans</div><div class="ls">Der direkte Weg · exklusiv &amp; heiß</div></div>
+      </a>
+
       <!-- ◆ TELEGRAM-KANAL (kostenlos) -->
       <a href="#" class="link-item" target="_blank">
         <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
@@ -355,12 +370,6 @@ html{-webkit-text-size-adjust:100%}
       <a href="#" class="link-item link-of" target="_blank">
         <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg>
         <div><div class="lt">OnlyFans</div><div class="ls">Der direkte Weg · alles ohne Grenzen</div></div>
-      </a>
-
-      <!-- ◆ BESTFANS (Direktweg) -->
-      <a href="#" class="link-item link-of" target="_blank">
-        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2l2.9 6.3 6.8.6-5.1 4.5 1.5 6.7L12 17l-6 3.6 1.5-6.7L2.4 9.5l6.8-.6z"/></svg>
-        <div><div class="lt">BestFans</div><div class="ls">Noch ein Weg · exklusiv &amp; direkt</div></div>
       </a>
     </div>
   </div>
@@ -561,10 +570,10 @@ function backToHub(){
 /* Links aus dem Objekt in die Hub-Buttons schreiben */
 window.addEventListener('DOMContentLoaded',()=>{
   const items=document.querySelectorAll('#hub .link-item');
-  if(items[0])items[0].href=LINKS.telegramKanal;
-  if(items[1])items[1].href=LINKS.telegramAnfrage;
-  if(items[2])items[2].href=LINKS.onlyfans;
-  if(items[3])items[3].href=LINKS.bestfans;
+  if(items[0])items[0].href=LINKS.bestfans;
+  if(items[1])items[1].href=LINKS.telegramKanal;
+  if(items[2])items[2].href=LINKS.telegramAnfrage;
+  if(items[3])items[3].href=LINKS.onlyfans;
 });
 </script>
 </body>
