@@ -174,6 +174,9 @@ h1,h2,h3{font-family:var(--font-serif);font-weight:600;line-height:1.08;letter-s
 .link-bestfans .lt{color:#fff} .link-bestfans .ls{color:rgba(255,255,255,.88)} .link-bestfans .ic{color:#fff}
 .link-bestfans:hover{box-shadow:0 12px 30px rgba(255,46,126,.46)}
 .bf-ic{display:flex;align-items:center;justify-content:center;font-size:1.4rem;line-height:1;width:26px;height:26px}
+/* BestFans-Button mit echtem Logo: Logo zentriert, gleiche Höhe wie die anderen */
+.link-bestfans-logo{justify-content:center;padding:.6rem 1.1rem}
+.bf-logo{height:34px;width:auto;max-width:88%;object-fit:contain;display:block}
 /* Tasty Slips – feminin-sinnlicher Rosé→Beere-Look */
 .link-tasty{background:linear-gradient(135deg,#F65C9C 0%,#E03E7A 55%,#B91E63 100%);color:#fff;box-shadow:0 8px 24px rgba(224,62,122,.34)}
 .link-tasty .lt{color:#fff} .link-tasty .ls{color:rgba(255,255,255,.9)} .link-tasty .ic{color:#fff}
@@ -291,10 +294,9 @@ html{-webkit-text-size-adjust:100%}
     <p class="hero-tag">Zu frei für manche.</p>
     <!-- 5 Direktwege -->
     <div class="hero-links">
-      <!-- ◆ BESTFANS (Icon: Flammen-Emoji als BestFans-Zeichen; echtes Logo kann hier rein) -->
-      <a href="https://bestfans.com/Bellabarfuss" class="link-item link-bestfans" target="_blank" rel="noopener">
-        <span class="ic bf-ic">🔥</span>
-        <div><div class="lt">BestFans</div><div class="ls">Der direkte Weg · exklusiv &amp; heiß</div></div>
+      <!-- ◆ BESTFANS (echtes Logo, weiß freigestellt) -->
+      <a href="https://bestfans.com/Bellabarfuss" class="link-item link-bestfans link-bestfans-logo" target="_blank" rel="noopener" aria-label="Join me on BestFans">
+        <img class="bf-logo" src="assets/bestfans-logo-white.png" alt="Join me on BestFans">
       </a>
       <!-- ◆ TELEGRAM-KANAL -->
       <a href="https://t.me/+qKPi1aZbjw9mNWNi" class="link-item" target="_blank" rel="noopener">
